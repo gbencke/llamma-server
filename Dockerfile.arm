@@ -1,20 +1,19 @@
-FROM debian:stable-slim-arm64v8
+FROM arm64v8/debian:stable
 
 WORKDIR /app
 
 RUN apt-get update && \
-    apt-get install -y git build-essential cmake && \
+    apt-get install -y git build-essential cmake curl libssl-dev libcurl4-openssl-dev && \
     rm -rf /var/lib/apt/lists/*
 
-RUN git clone https://github.com/ggerganov/llama.cpp.git .
+RUN git clone https://github.com/ggerganov/llama.cpp.git . && git checkout b6451
 
-RUN make
+RUN cmake -B build -DBUILD_SHARED_LIBS=OFF -DCMAKE_POSITION_INDEPENDENT_CODE=ON && \
+    cmake --build build --config Release
 
-# You can then define your CMD or ENTRYPOINT to run llama.cpp
-# For example, to run the server:
-# CMD ["./server", "-m", "/path/to/your/model.gguf"]
-# Copy the Q4_K_M model file
 COPY model/gemma-2b-it.Q4_K_M.gguf /models/gemma-2b-it.Q4_K_M.gguf
+
+RUN cp ./build/bin/* .
 
 # Expose the server port
 EXPOSE 8080
