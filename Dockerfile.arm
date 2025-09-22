@@ -19,4 +19,4 @@ RUN cp ./build/bin/* .
 EXPOSE 8080
 
 # Start the server with the copied model
-ENTRYPOINT ["/app/llama-server", "-m", "/models/gemma-3-12b-it-q4_0.gguf", "--host", "0.0.0.0", "--port", "8080", "--ctx-size", "4096", "--batch-size", "512"]
+ENTRYPOINT ["/app/llama-server", "-m", "/models/gemma-3-12b-it-q4_0.gguf", "--timeout", "0",  "--verbose", "--host", "0.0.0.0", "--port", "8080", "--ctx-size", "4096", "--batch-size", "512"]
