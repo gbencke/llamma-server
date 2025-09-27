@@ -12,11 +12,15 @@ RUN cmake -B build -DBUILD_SHARED_LIBS=OFF -DCMAKE_POSITION_INDEPENDENT_CODE=ON 
     cmake --build build --config Release
 
 COPY model/gemma-3-12b-it-q4_0.gguf  /models/gemma-3-12b-it-q4_0.gguf
+COPY model/embeddinggemma-300m-qat-Q4_0.gguf  /models/embeddinggemma-300m-qat-Q4_0.gguf
 
 RUN cp ./build/bin/* .
 
 # Expose the server port
 EXPOSE 8080
 
-# Start the server with the copied model
-ENTRYPOINT ["/app/llama-server", "-m", "/models/gemma-3-12b-it-q4_0.gguf", "--timeout", "0",  "--verbose", "--host", "0.0.0.0", "--port", "8080", "--ctx-size", "4096", "--batch-size", "512"]
+# Define default model path as an argument
+ARG MODEL_PATH="/models/embeddinggemma-300m-qat-Q4_0.gguf"
+ENV MODEL_PATH=${MODEL_PATH}
+
+ENTRYPOINT ["/bin/sh", "-c", "/app/llama-server -v -m ${MODEL_PATH} --embedding --pooling cls -c 16384 --host 0.0.0.0 --port 8080 --ctx-size 16384 --batch-size 16384 -ub 16384"]
