@@ -12,6 +12,8 @@ RUN cmake -B build -DBUILD_SHARED_LIBS=OFF -DCMAKE_POSITION_INDEPENDENT_CODE=ON 
     cmake --build build --config Release
 
 COPY model/gemma-3-12b-it-q4_0.gguf  /models/gemma-3-12b-it-q4_0.gguf  
+COPY model/gemma-3-4b-it-q4_0.gguf  /models/gemma-3-4b-it-q4_0.gguf  
+COPY model/gemma-3-1b-it-q4_0.gguf  /models/gemma-3-1b-it-q4_0.gguf  
 COPY model/embeddinggemma-300m-qat-Q4_0.gguf  /models/embeddinggemma-300m-qat-Q4_0.gguf
 
 RUN cp ./build/bin/* .
