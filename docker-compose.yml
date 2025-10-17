@@ -1,0 +1,50 @@
+version: '3.8'
+
+services:
+  llama-gemma-12b:
+    image: llama-cpp-server:latest
+    container_name: llama-gemma-12b
+    ports:
+      - "8090:8080"
+    environment:
+      - MODEL_PATH=/models/gemma-3-12b-it-q4_0.gguf
+    command: >
+      /bin/sh -c "/app/llama-server -v -m /models/gemma-3-12b-it-q4_0.gguf
+      --host 0.0.0.0 --port 8080 -c 16384 --ctx-size 16384 --batch-size 16384 -ub 16384"
+    restart: unless-stopped
+
+  llama-gemma-4b:
+    image: llama-cpp-server:latest
+    container_name: llama-gemma-4b
+    ports:
+      - "8091:8080"
+    environment:
+      - MODEL_PATH=/models/gemma-3-4b-it-q4_0.gguf
+    command: >
+      /bin/sh -c "/app/llama-server -v -m /models/gemma-3-4b-it-q4_0.gguf
+      --host 0.0.0.0 --port 8080 -c 16384 --ctx-size 16384 --batch-size 16384 -ub 16384"
+    restart: unless-stopped
+
+  llama-gemma-1b:
+    image: llama-cpp-server:latest
+    container_name: llama-gemma-1b
+    ports:
+      - "8092:8080"
+    environment:
+      - MODEL_PATH=/models/gemma-3-1b-it-q4_0.gguf
+    command: >
+      /bin/sh -c "/app/llama-server -v -m /models/gemma-3-1b-it-q4_0.gguf
+      --host 0.0.0.0 --port 8080 -c 16384 --ctx-size 16384 --batch-size 16384 -ub 16384"
+    restart: unless-stopped
+
+  llama-embedding:
+    image: llama-cpp-server:latest
+    container_name: llama-embedding
+    ports:
+      - "8093:8080"
+    environment:
+      - MODEL_PATH=/models/embeddinggemma-300m-qat-Q4_0.gguf
+    command: >
+      /bin/sh -c "/app/llama-server -v -m /models/embeddinggemma-300m-qat-Q4_0.gguf
+      --embedding --pooling cls --host 0.0.0.0 --port 8080 -c 16384 --ctx-size 16384 --batch-size 16384 -ub 16384"
+    restart: unless-stopped
